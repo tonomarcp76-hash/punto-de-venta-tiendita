@@ -33,13 +33,38 @@
         .acciones{text-align:center;margin-top:20px;}
         .vacio{text-align:center;color:#888;padding:30px;}
 
-        /* ESTILOS SOLO PARA IMPRESIÓN DEL TICKET */
+        /* ESTILOS PARA IMPRESIÓN DEL TICKET */
         @media print {
             body * { visibility: hidden; }
             #ticket, #ticket * { visibility: visible; }
-            #ticket { position: absolute; left: 0; top: 0; width: 300px; }
+            #ticket { 
+                position: absolute; 
+                left: 50%;
+                top: 20px;
+                transform: translateX(-50%);
+                width: 300px; 
+                background: white;
+                padding: 15px;
+            }
+            @page { margin: 0; size: 80mm auto; }
         }
-        #ticket { display: none; }
+        #ticket { 
+            display: none;
+            width: 300px;
+            padding: 15px;
+            background: white;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        #ticket .linea {
+            border: none;
+            border-top: 1px dashed #333;
+            margin: 8px 0;
+        }
+        #ticket .centrado { text-align: center; }
+        #ticket .derecha { text-align: right; }
+        #ticket .producto { display: flex; justify-content: space-between; font-size: 13px; }
+        #ticket .total-final { font-weight: bold; font-size: 16px; }
     </style>
 </head>
 <body>
@@ -140,16 +165,18 @@
         </div>
     </div>
 
-    <!-- 🧾 TICKET OCULTO PARA IMPRIMIR -->
+    <!-- 🧾 TICKET PARA IMPRIMIR -->
     <div id="ticket">
-        <h3 style="text-align:center;">🛒 MI TIENDITA</h3>
-        <p style="text-align:center;">--------------------------------</p>
-        <p id="fechaTicket"></p>
-        <p>--------------------------------</p>
+        <h3 class="centrado" style="font-size:18px; margin-bottom:5px;">🛒 MI TIENDITA</h3>
+        <p class="centrado" style="font-size:12px; margin-bottom:10px;">¡Gracias por su preferencia!</p>
+        <hr class="linea">
+        <p id="fechaTicket" style="font-size:12px;"></p>
+        <hr class="linea">
         <div id="contenidoTicket"></div>
-        <p>--------------------------------</p>
-        <p id="totalTicket" style="font-weight:bold;font-size:18px;"></p>
-        <p style="text-align:center;">¡Gracias por su compra! 😊</p>
+        <hr class="linea">
+        <p id="totalTicket" class="total-final derecha"></p>
+        <hr class="linea">
+        <p class="centrado" style="font-size:12px; margin-top:10px;">¡Gracias por su compra!</p>
     </div>
 
     <script>
@@ -322,16 +349,25 @@ function limpiarVenta(){
 function imprimirTicket(totalVenta){
     let ahora = new Date();
     document.getElementById('fechaTicket').innerText = ahora.toLocaleString('es-MX');
+    
     let contenido = '';
     carrito.forEach(item => {
         let subtotal = item.cantidad * item.precio;
-        contenido += `<p>${item.nombre} x${item.cantidad}  $${subtotal.toFixed(2)}</p>`;
+        contenido += `<div class="producto">
+            <span>${item.nombre} x${item.cantidad}</span>
+            <span>$${subtotal.toFixed(2)}</span>
+        </div>`;
     });
+    
     document.getElementById('contenidoTicket').innerHTML = contenido;
     document.getElementById('totalTicket').innerText = `TOTAL: $${totalVenta.toFixed(2)}`;
+    
+    // Mostrar ticket antes de imprimir
+    document.getElementById('ticket').style.display = 'block';
     window.print();
 }
 
+function cob
 function cobrar(){
     if(carrito.length === 0){alert('No hay productos en la venta');return;}
     let total = carrito.reduce((s, i) => s + i.cantidad * i.precio, 0);
@@ -362,8 +398,7 @@ function cobrar(){
 
 // ====== REPORTES ======
 function actualizarReportes(){
-    document.getElementById('rep-ventasDia').textContent
-document.getElementById('rep-ventasDia').textContent = totalVentaDia.toFixed(2);
+    document.getElementById('rep-ventasDia').textContent = totalVentaDia.toFixed(2);
     document.getElementById('rep-totalVentas').textContent = totalVentasAcumulado.toFixed(2);
     document.getElementById('rep-totalProductos').textContent = productos.length;
     let totalCompras = compras.reduce((s, c) => s + c.total, 0);
