@@ -32,6 +32,14 @@
         .total{text-align:right;font-size:24px;font-weight:bold;color:#27ae60;margin-top:15px;}
         .acciones{text-align:center;margin-top:20px;}
         .vacio{text-align:center;color:#888;padding:30px;}
+
+        /* ESTILOS SOLO PARA IMPRESIÓN DEL TICKET */
+        @media print {
+            body * { visibility: hidden; }
+            #ticket, #ticket * { visibility: visible; }
+            #ticket { position: absolute; left: 0; top: 0; width: 300px; }
+        }
+        #ticket { display: none; }
     </style>
 </head>
 <body>
@@ -131,6 +139,19 @@
             <button class="btn-rojo" onclick="cerrarCajaTotal()">🔒 Cierre Total</button>
         </div>
     </div>
+
+    <!-- 🧾 TICKET OCULTO PARA IMPRIMIR -->
+    <div id="ticket">
+        <h3 style="text-align:center;">🛒 MI TIENDITA</h3>
+        <p style="text-align:center;">--------------------------------</p>
+        <p id="fechaTicket"></p>
+        <p>--------------------------------</p>
+        <div id="contenidoTicket"></div>
+        <p>--------------------------------</p>
+        <p id="totalTicket" style="font-weight:bold;font-size:18px;"></p>
+        <p style="text-align:center;">¡Gracias por su compra! 😊</p>
+    </div>
+
     <script>
 // ===== DATOS =====
 let productos = JSON.parse(localStorage.getItem('misProductos')) || [];
@@ -297,6 +318,20 @@ function limpiarVenta(){
     actualizarTablaVenta();
 }
 
+// 🧾 IMPRIMIR TICKET
+function imprimirTicket(totalVenta){
+    let ahora = new Date();
+    document.getElementById('fechaTicket').innerText = ahora.toLocaleString('es-MX');
+    let contenido = '';
+    carrito.forEach(item => {
+        let subtotal = item.cantidad * item.precio;
+        contenido += `<p>${item.nombre} x${item.cantidad}  $${subtotal.toFixed(2)}</p>`;
+    });
+    document.getElementById('contenidoTicket').innerHTML = contenido;
+    document.getElementById('totalTicket').innerText = `TOTAL: $${totalVenta.toFixed(2)}`;
+    window.print();
+}
+
 function cobrar(){
     if(carrito.length === 0){alert('No hay productos en la venta');return;}
     let total = carrito.reduce((s, i) => s + i.cantidad * i.precio, 0);
@@ -317,6 +352,7 @@ function cobrar(){
         localStorage.setItem('totalVentasAcumulado', totalVentasAcumulado);
         localStorage.setItem('ventasHoy', ventasHoy);
         
+        imprimirTicket(total);
         limpiarVenta();
         actualizarReportes();
         actualizarCierre();
@@ -326,7 +362,8 @@ function cobrar(){
 
 // ====== REPORTES ======
 function actualizarReportes(){
-    document.getElementById('rep-ventasDia').textContent = totalVentaDia.toFixed(2);
+    document.getElementById('rep-ventasDia').textContent
+document.getElementById('rep-ventasDia').textContent = totalVentaDia.toFixed(2);
     document.getElementById('rep-totalVentas').textContent = totalVentasAcumulado.toFixed(2);
     document.getElementById('rep-totalProductos').textContent = productos.length;
     let totalCompras = compras.reduce((s, c) => s + c.total, 0);
@@ -356,8 +393,8 @@ function cerrarParcial(){
 function cerrarCajaTotal(){
     if(confirm('⚠️ ¿Cierre TOTAL?\nSe reinicia TODO: ventas, caja y reportes.\n¡Esta acción no se puede deshacer!')){
         if(confirm('¿Estás SEGURO?')){
-            totalCaja = 0
-                        totalVentasAcumulado = 0;
+            totalCaja = 0;
+            totalVentasAcumulado = 0;
             ventasHoy = 0;
             totalVentaDia = 0;
             compras = [];
