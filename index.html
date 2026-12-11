@@ -368,7 +368,6 @@ function imprimirTicket(totalVenta){
         let subtotal = item.cantidad * item.precio;
         contenido += `<div class="producto">
             <span>${item.nombre} x${item.cantidad}</span
-        </span>
             <span>$${subtotal.toFixed(2)}</span>
         </div>`;
     });
@@ -391,7 +390,9 @@ function cobrar(){
         carrito.forEach(item => {
             productos[item.indice].stock -= item.cantidad;
         });
+        
         guardarProductos();
+        actualizarTablaProductos();
         
         totalCaja += total;
         totalVentaDia += total;
@@ -407,7 +408,7 @@ function cobrar(){
         limpiarVenta();
         actualizarReportes();
         actualizarCierre();
-        alert('✅ ¡Venta realizada!');
+        alert('✅ ¡Venta realizada! Stock actualizado');
     }
 }
 
@@ -463,4 +464,5 @@ function cerrarCajaTotal(){
 </script>
 </body>
 </html>
+
 
