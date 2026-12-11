@@ -364,10 +364,12 @@ function imprimirTicket(totalVenta){
     document.getElementById('fechaTicket').innerText = ahora.toLocaleString('es-MX');
     
     let contenido = '';
+    carrito.forEach(item
+    let contenido = '';
     carrito.forEach(item => {
         let subtotal = item.cantidad * item.precio;
         contenido += `<div class="producto">
-            <span>${item.nombre} x${item.cantidad}</span
+            <span>${item.nombre} x${item.cantidad}</span>
             <span>$${subtotal.toFixed(2)}</span>
         </div>`;
     });
@@ -442,22 +444,20 @@ function cerrarParcial(){
 }
 
 function cerrarCajaTotal(){
-    if(confirm('⚠️ ¿Cierre TOTAL?\nSe reinician ventas, caja y reportes.\nLos productos y compras se conservan.')){
+    if(confirm('⚠️ ¿Cierre TOTAL?\nSe reinician ventas del día y caja.\n✅ El historial de ventas TOTALES SE CONSERVA.\nLos productos y compras también se conservan.')){
         if(confirm('¿Estás SEGURO?')){
             totalCaja = 0;
-            totalVentasAcumulado = 0;
             ventasHoy = 0;
             totalVentaDia = 0;
             
             localStorage.setItem('totalCaja', '0');
-            localStorage.setItem('totalVentasAcumulado', '0');
             localStorage.setItem('ventasHoy', '0');
             localStorage.setItem('totalVentaDia', '0');
             localStorage.setItem('ultimaFecha', new Date().toLocaleDateString('es-MX'));
             
             actualizarCierre();
             actualizarReportes();
-            alert('✅ Cierre total realizado. Productos y compras conservados.');
+            alert('✅ Cierre total realizado.\n\n📊 Ventas del día: 0\n💰 Caja: 0\n📈 Historial de ventas: ¡SE GUARDÓ!');
         }
     }
 }
