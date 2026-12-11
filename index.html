@@ -158,7 +158,7 @@
             <p style="font-size:20px;"><strong>Saldo Final:</strong> <span style="color:#27ae60;font-weight:bold;font-size:26px;">$<span id="saldoFinal">0.00</span></span></p>
         </div>
         <div class="acciones">
-            <button class="btn-naranja" onclick="cerrarParcial()">📌 Cierre Parcial</button>
+            <!-- ❌ BOTÓN DE CIERRE PARCIAL ELIMINADO -->
             <button class="btn-rojo" onclick="cerrarCajaTotal()">🔒 Cierre Total</button>
         </div>
     </div>
@@ -361,10 +361,9 @@ function limpiarVenta(){
 // 🧾 IMPRIMIR TICKET
 function imprimirTicket(totalVenta){
     let ahora = new Date();
+    document.getElementById
     document.getElementById('fechaTicket').innerText = ahora.toLocaleString('es-MX');
     
-    let contenido = '';
-    carrito.forEach(item
     let contenido = '';
     carrito.forEach(item => {
         let subtotal = item.cantidad * item.precio;
@@ -431,18 +430,6 @@ function actualizarCierre(){
     document.getElementById('saldoFinal').textContent = totalCaja.toFixed(2);
 }
 
-function cerrarParcial(){
-    if(confirm('¿Realizar cierre PARCIAL?\nSe reinician solo las ventas del día.\nEl dinero se mantiene en caja.')){
-        ventasHoy = 0;
-        totalVentaDia = 0;
-        localStorage.setItem('ventasHoy', '0');
-        localStorage.setItem('totalVentaDia', '0');
-        actualizarCierre();
-        actualizarReportes();
-        alert('✅ Cierre parcial realizado');
-    }
-}
-
 function cerrarCajaTotal(){
     if(confirm('⚠️ ¿Cierre TOTAL?\nSe reinician ventas del día y caja.\n✅ El historial de ventas TOTALES SE CONSERVA.\nLos productos y compras también se conservan.')){
         if(confirm('¿Estás SEGURO?')){
@@ -464,5 +451,4 @@ function cerrarCajaTotal(){
 </script>
 </body>
 </html>
-
 
