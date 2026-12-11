@@ -35,18 +35,16 @@
 
         /* ESTILOS PARA IMPRESIÓN DEL TICKET */
         @media print {
-            body * { visibility: hidden; }
-            #ticket, #ticket * { visibility: visible; }
+            body * { display: none !important; }
+            #ticket, #ticket * { display: block !important; }
             #ticket { 
-                position: absolute; 
-                left: 50%;
-                top: 20px;
-                transform: translateX(-50%);
-                width: 300px; 
-                background: white;
+                position: static !important;
+                width: 300px;
+                margin: 0 auto;
                 padding: 15px;
+                background: white;
             }
-            @page { margin: 0; size: 80mm auto; }
+            @page { margin: 1cm; }
         }
         #ticket { 
             display: none;
@@ -363,11 +361,14 @@ function imprimirTicket(totalVenta){
     document.getElementById('totalTicket').innerText = `TOTAL: $${totalVenta.toFixed(2)}`;
     
     // Mostrar ticket antes de imprimir
-    document.getElementById('ticket').style.display = 'block';
-    window.print();
+    document.getElementById
+document.getElementById('ticket').style.display = 'block';
+    setTimeout(function(){
+        window.print();
+        document.getElementById('ticket').style.display = 'none';
+    }, 100);
 }
 
-function cob
 function cobrar(){
     if(carrito.length === 0){alert('No hay productos en la venta');return;}
     let total = carrito.reduce((s, i) => s + i.cantidad * i.precio, 0);
@@ -443,3 +444,4 @@ function cerrarCajaTotal(){
 </script>
 </body>
 </html>
+
